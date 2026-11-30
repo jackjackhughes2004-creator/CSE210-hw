@@ -28,7 +28,6 @@ class Menu
         Console.WriteLine("2. Checklist Goal");
         Console.WriteLine("3. Eternal Goal");
         Console.Write("Select a choice from the menu: ");
-        
         string input = Console.ReadLine();
         
         if (int.TryParse(input, out int choice))
