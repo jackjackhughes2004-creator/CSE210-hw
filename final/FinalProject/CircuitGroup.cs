@@ -20,7 +20,7 @@ class CircuitGroup
 
     public double GetTotalResistance()
     {
-if (_myComponentList.Count == 0)
+        if (_myComponentList.Count == 0)
         {
             return 0.0;
         }
@@ -42,13 +42,11 @@ if (_myComponentList.Count == 0)
             {
                 double z = component.GetResistance();
 
-                // Ideal DC capacitor has infinite impedance (open circuit): contributes 0 to parallel conductance.
                 if (double.IsPositiveInfinity(z))
                 {
                     continue;
                 }
 
-                // Ideal inductor / 0-ohm path in parallel shorts the branch to 0 ohms.
                 if (z == 0.0)
                 {
                     return 0.0;
@@ -67,7 +65,7 @@ if (_myComponentList.Count == 0)
     }
 
     public void PrintComponents(double currentAmps)
-        {
+    {
         Console.WriteLine($"Components in {_name} ({(_isSeries ? "Series" : "Parallel")}):");
 
         if (_myComponentList.Count == 0)
@@ -88,5 +86,4 @@ if (_myComponentList.Count == 0)
             }
         }
     }
-
 }
