@@ -10,7 +10,7 @@ class Inductor : Component
         _inductanceHenries = inductanceHenries;
     }
 
-    public override double GetImpedance()
+    public override double GetResistance()
     {
         return 0.0;
     }

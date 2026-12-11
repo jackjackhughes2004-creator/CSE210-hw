@@ -1,3 +1,5 @@
+using System;
+
 class Circuit
 {
     private string _title;
@@ -11,30 +13,35 @@ class Circuit
         _rootGroup = rootGroup;
     }
 
-    public double GetEquivalentImpedance()
+    public double GetEquivalentResistance()
     {
-        
+        return _source.GetInternalResistance() + _rootGroup.GetTotalResistance();
     }
 
-    public double GetSourceCurrentPhasor()
+    public double GetCurrentAmps()
     {
-        
+        double totalResistance = GetEquivalentResistance();
+
+        if (totalResistance == 0.0 || double.IsPositiveInfinity(totalResistance))
+        {
+            return 0.0;
+        }
+
+        return _source.GetVoltage() / totalResistance;
     }
 
-    public double GetSourceCurrentMagnitude()
+    public double GetTotalPowerWatts()
     {
-        
+        return _source.GetVoltage() * GetCurrentAmps();
     }
 
-    public double GetTotalApparentPower()
+    public void AddComponent(Component component)
     {
-        
+        _rootGroup.AddComponent(component);
     }
 
-    public double GetTotalRealPower()
+    public void PrintComponents(double currentAmps)
     {
-        
+        _rootGroup.PrintComponents(currentAmps);
     }
-
-
 }

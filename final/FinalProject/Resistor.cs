@@ -10,7 +10,7 @@ class Resistor : Component
         _resistanceOhms = resistanceOhms;
     }
 
-    public override double GetImpedance()
+    public override double GetResistance()
     {
         return _resistanceOhms;
     }

@@ -10,7 +10,7 @@ class Capacitor : Component
         _capacitanceFarads = capacitanceFarads;
     }
 
-    public override double GetImpedance()
+    public override double GetResistance()
     {
         return double.PositiveInfinity;
 

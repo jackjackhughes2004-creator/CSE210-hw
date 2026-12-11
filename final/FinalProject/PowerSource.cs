@@ -1,29 +1,21 @@
 class PowerSource
 {
-    private double _voltageRms;
+    private double _voltageVolts;
     private double _internalResistanceOhms;
 
-    
-    public PowerSource(double voltageRms, double internalResistanceOhms)
+    public PowerSource(double voltageVolts, double internalResistanceOhms = 0.0)
     {
-        _voltageRms = voltageRms;
+        _voltageVolts = voltageVolts;
         _internalResistanceOhms = internalResistanceOhms;
     }
 
-    public double GetPhasorVoltage()
+    public double GetVoltage()
     {
-        
+        return _voltageVolts;
     }
 
-    public double GetInternalImpedance()
+    public double GetInternalResistance()
     {
-        
+        return _internalResistanceOhms;
     }
-
-    public bool IsDirectCurrent()
-    {
-        
-    }
-
-
 }

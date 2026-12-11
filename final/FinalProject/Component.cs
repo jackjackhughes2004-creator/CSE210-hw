@@ -13,7 +13,7 @@ abstract class Component
         _nominalValue = nominalValue;
     }
 
-    public abstract double GetImpedance();
+    public abstract double GetResistance();
    
     public virtual double GetPowerDissipation(double currentAmps)
     {
