@@ -59,7 +59,7 @@ class Analyzer
         bool isSeries = topologyChoice == 1;
 
         PowerSource source = new PowerSource(voltage, internalResistance);
-        CircuitGroup rootGroup = new CircuitGroup("Main Group", isSeries);
+        CircuitGroup rootGroup = new CircuitGroup($"{title}", isSeries);
         _currentCircuit = new Circuit(title, source, rootGroup);
 
         Console.WriteLine("Circuit configured.");

@@ -84,7 +84,7 @@ if (_myComponentList.Count == 0)
             Console.WriteLine(component.Display());
             if (_isSeries)
             {
-                Console.WriteLine($"  Power Dissipation @ {currentAmps} A: {dissipation} W");
+                Console.WriteLine($"*Power Dissipation @ {currentAmps} A: {dissipation} W*");
             }
         }
     }
